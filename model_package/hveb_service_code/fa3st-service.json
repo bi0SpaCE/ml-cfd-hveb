@@ -1,0 +1,62 @@
+{
+    "endpoints": [
+        {
+            "@class": "de.fraunhofer.iosb.ilt.faaast.service.endpoint.http.HttpEndpoint",
+            "port": 8080,
+            "sslEnabled": false,
+            "corsEnabled": true
+        }
+    ],
+    "persistence": {
+        "@class": "de.fraunhofer.iosb.ilt.faaast.service.persistence.memory.PersistenceInMemory"
+    },
+    "messageBus": {
+        "@class": "de.fraunhofer.iosb.ilt.faaast.service.messagebus.internal.MessageBusInternal"
+    },
+    "assetConnections": [
+        {
+            "@class": "de.fraunhofer.iosb.ilt.faaast.service.assetconnection.http.HttpAssetConnection",
+            "baseUrl": "http://service-wrapper:8000",
+            "httpVersion": "HTTP_1_1",
+            "headers": {
+                "Authorization": "Bearer <login token of the service wrapper; see the wrapper deployment guide>"
+            },
+            "operationProviders": {
+                "(Submodel)urn:aas:id:example:submodel:1, (Operation)predict_hveb": {
+                    "mode": "ASYNC_AAS",
+                    "path": "/api/v1/invoke",
+                    "format": "JSON",
+                    "template": "{\"level_pct\": ${level_pct}, \"T0_C\": ${T0_C}, \"t_s\": ${t_s}}",
+                    "queries": {
+                        "power_MW_A": "$.outputArguments[0].power_MW_A",
+                        "T_mean_C": "$.outputArguments[0].T_mean_C",
+                        "T_max_C": "$.outputArguments[0].T_max_C",
+                        "tip_share_pct": "$.outputArguments[0].tip_share_pct",
+                        "hot_spot_r_m": "$.outputArguments[0].hot_spot_r_m",
+                        "hot_spot_z_m": "$.outputArguments[0].hot_spot_z_m",
+                        "slice_mean_T_C": "$.outputArguments[0].slice_mean_T_C"
+                    }
+                },
+                "(Submodel)urn:aas:id:example:submodel:1, (Operation)run_co2_cost": {
+                    "mode": "ASYNC_AAS",
+                    "path": "/api/v1/invoke",
+                    "format": "JSON",
+                    "template": "{\"operation\": \"run_co2_cost\", \"level_pct\": ${level_pct}, \"T0_C\": ${T0_C}, \"start_dk\": \"${start_dk}\"}",
+                    "queries": {
+                        "start_dk": "$.outputArguments[0].start_dk",
+                        "end_dk": "$.outputArguments[0].end_dk",
+                        "T_trip_C": "$.outputArguments[0].T_trip_C",
+                        "duration_s": "$.outputArguments[0].duration_s",
+                        "heat_kWh": "$.outputArguments[0].heat_kWh",
+                        "power_start_MW": "$.outputArguments[0].power_start_MW",
+                        "power_end_MW": "$.outputArguments[0].power_end_MW",
+                        "spot_EUR_MWh": "$.outputArguments[0].spot_EUR_MWh",
+                        "co2_g_kWh": "$.outputArguments[0].co2_g_kWh",
+                        "cost_EUR": "$.outputArguments[0].cost_EUR",
+                        "co2_kg": "$.outputArguments[0].co2_kg"
+                    }
+                }
+            }
+        }
+    ]
+}

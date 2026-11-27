@@ -1,0 +1,24 @@
+ZENODO (data)                          GITHUB (this repository)                        USE
+-------------                          ------------------------                        ---
+
+STAR-CCM+ .sim case files ---------->  cfd/  run the CFD cases and export them
+(CFD model: AU; available on request)          (needs a STAR-CCM+ licence)
+                                                   |
+CFD dataset (CSV)  <------------------------------ run tables + raw slices on the plane x = 0
+       |
+       +------------------------------>  gridding_splitting_training_evaluation/
+                                           train_models.py
+                                             gridding -> 40 x 40 grid
+                                             split by run (12 training / 3 held out / X1, X2)
+                                             training: Model 1 (response surfaces), Model 2 (XGBoost)
+                                             evaluation -> results.json
+                                           answer_numbers.py
+                                             extra evaluation
+                                                   |
+                                                 model_package/hveb_v1.0.0  (the trained models)
+                                                   + run_co2_cost.py: energy, CO2 and cost of a heating run
+                                                     (grid data of Energi Data Service, DK1)
+                                                   |
+                                                   +------>  service wrapper (source at AU, not on GitHub)
+                                                             -> Docker image, to be installed on the DTU server
+                                                             -> FA3ST -> digital twin

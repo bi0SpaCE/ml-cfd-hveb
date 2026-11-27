@@ -1,0 +1,100 @@
+{
+ "version": "2026-11-20",
+ "training_rows": {
+  "model1": 120,
+  "model2": 130800
+ },
+ "training_time_s": {
+  "model1": 0.008758420000049227,
+  "model2": 0.6306091659999993
+ },
+ "largest_error": {
+  "held-out G06, G10, G14": {
+   "Power (%)": 0.019280218123862713,
+   "T_mean (°C)": 0.0022767435662842672,
+   "T_max (°C)": 2.0071510122823497,
+   "Hot spot (mm)": 0.19618078016509122,
+   "Tip share (% points)": 1.019183820248088,
+   "RMSE (°C)": 0.000477367294975948,
+   "worst point (°C)": 0.005922222730646354,
+   "relative L2 of the rise (%)": 0.04512200290853954
+  },
+  "outside X1 (10 %)": {
+   "Power (%)": 0.6670565338509737,
+   "T_mean (°C)": 0.008312584336209738,
+   "T_max (°C)": 3.328276565127169,
+   "Hot spot (mm)": 0.19069136188320973,
+   "Tip share (% points)": 0.8293986081664713,
+   "RMSE (°C)": 0.037440639549523765,
+   "worst point (°C)": 0.29489882819504487,
+   "relative L2 of the rise (%)": 6.7126570829237755
+  },
+  "outside X2 (175 °C)": {
+   "Power (%)": 0.004339636287797877,
+   "T_mean (°C)": 0.002485520979234934,
+   "T_max (°C)": 0.5021305206236661,
+   "Hot spot (mm)": 0.13063421004545728,
+   "Tip share (% points)": 0.31610056387554764,
+   "RMSE (°C)": 0.0009497634005661768,
+   "worst point (°C)": 0.010019028215339176,
+   "relative L2 of the rise (%)": 0.07508846961788053
+  },
+  "leave one level out (worst fold)": {
+   "Power (%)": 0.058102300661744266,
+   "T_mean (°C)": 0.0024613131462558613,
+   "T_max (°C)": 3.237464702761315,
+   "Hot spot (mm)": 0.25270235446793476,
+   "Tip share (% points)": 1.6747177139684766,
+   "RMSE (°C)": 0.00888680647291102,
+   "worst point (°C)": 0.08190725760587725,
+   "relative L2 of the rise (%)": 0.9146872852773228
+  }
+ },
+ "relative_l2": {
+  "Training": {
+   "Power (%)": 0.006813949684175856,
+   "Mean temperature rise (%)": 0.14326156434312612,
+   "Maximum temperature rise (%)": 0.98084931861438,
+   "Slice temperature rise (%)": 0.0396854379087726,
+   "Slice RMSE (°C)": 0.0004238312420804228,
+   "Slice worst point (°C)": 0.006307211001342239
+  },
+  "Held out": {
+   "Power (%)": 0.00786084486415206,
+   "Mean temperature rise (%)": 0.13842849875405316,
+   "Maximum temperature rise (%)": 1.218735837315099,
+   "Slice temperature rise (%)": 0.04512200290853954,
+   "Slice RMSE (°C)": 0.000477367294975948,
+   "Slice worst point (°C)": 0.005922222730646354
+  },
+  "X1": {
+   "Power (%)": 0.656125842125145,
+   "Mean temperature rise (%)": 0.7898374856521438,
+   "Maximum temperature rise (%)": 3.113278370087269,
+   "Slice temperature rise (%)": 6.7126570829237755,
+   "Slice RMSE (°C)": 0.037440639549523765,
+   "Slice worst point (°C)": 0.29489882819504487
+  },
+  "X2": {
+   "Power (%)": 0.002419706543241437,
+   "Mean temperature rise (%)": 0.14317129866411915,
+   "Maximum temperature rise (%)": 0.29423489293656546,
+   "Slice temperature rise (%)": 0.07508846961788053,
+   "Slice RMSE (°C)": 0.0009497634005661768,
+   "Slice worst point (°C)": 0.010019028215339176
+  }
+ },
+ "model2_on_C1": {
+  "RMSE (°C)": 0.019618779085697563,
+  "worst point (°C)": 0.07376223780498492,
+  "relative L2 of the rise (%)": 0.4229501039492124
+ },
+ "S_C1": 4.040557857095191,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1"
+ }
+}

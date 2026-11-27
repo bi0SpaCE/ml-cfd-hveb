@@ -1,0 +1,9 @@
+# Training environment and model package (Python 3.13.18); versions as in D4.1, Table 26
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+scipy==1.18.1
+matplotlib==3.11.2
+# needed by train_models.py for its Markdown tables (pandas to_markdown)
+tabulate==0.10.0

@@ -1,0 +1,351 @@
+{
+    "submodels": [
+        {
+            "id": "urn:aas:id:example:submodel:1",
+            "submodelElements": [
+                {
+                    "idShort": "predict_hveb",
+                    "description": [
+                        {
+                            "language": "en-us",
+                            "text": "HVEB fast models: temperature and power of the electrode boiler at one operating point"
+                        }
+                    ],
+                    "modelType": "Operation",
+                    "inoutputVariables": [],
+                    "inputVariables": [
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "level_pct",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Water level, % of the 1.09 m wetted rod length (20-100)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "T0_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Start water temperature, degC (130-165)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "t_s",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Time, s (0-2)"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "outputVariables": [
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "power_MW_A",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Electrode boiler power, MW/A"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "T_mean_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Mean water temperature, degC"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "T_max_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Maximum water temperature, degC"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "tip_share_pct",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Heat share of the tip zone, %"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "hot_spot_r_m",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Hot spot radius, m"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "hot_spot_z_m",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Hot spot height, m"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "slice_mean_T_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Mean temperature of the slice, degC"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "idShort": "run_co2_cost",
+                    "description": [
+                        {
+                            "language": "en-us",
+                            "text": "One heating run of the electrode boiler from T0_C to the trip temperature (179 degC mean): run time, heat, and the CO2 and cost of the electricity (grid data DK1, 11 to 17 Nov 2026)"
+                        }
+                    ],
+                    "modelType": "Operation",
+                    "inoutputVariables": [],
+                    "inputVariables": [
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "level_pct",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Water level, % of the 1.09 m wetted rod length (20 to 100)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "T0_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Start water temperature, degC (130 to 165)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:string",
+                                "idShort": "start_dk",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Start of the run, Danish clock time 'YYYY-MM-DD HH:MM' (11 to 17 Nov 2026)"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "outputVariables": [
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:string",
+                                "idShort": "start_dk",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Start of the run, Danish time"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:string",
+                                "idShort": "end_dk",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "End of the run, Danish time"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "T_trip_C",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Trip temperature of the mean water temperature, degC"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "duration_s",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Run time, s"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "heat_kWh",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Heat put into the water, kWh"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "power_start_MW",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Power at the start, MW"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "power_end_MW",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Power at the end, MW"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "spot_EUR_MWh",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Day-ahead price at the start, EUR/MWh"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "co2_g_kWh",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "CO2 intensity of the electricity at the start, g/kWh"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "cost_EUR",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "Cost of the electricity of the run, EUR (spot price, grid tariffs, tax; no VAT)"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "value": {
+                                "modelType": "Property",
+                                "valueType": "xs:double",
+                                "idShort": "co2_kg",
+                                "description": [
+                                    {
+                                        "language": "en-us",
+                                        "text": "CO2 of the electricity of the run, kg"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+{
+ "version": "2026-11-20",
+ "inputs": {
+  "names": [
+   "level_pct",
+   "T0_C",
+   "t_s"
+  ],
+  "units": [
+   "%",
+   "°C",
+   "s"
+  ],
+  "valid_range": {
+   "level_pct": [
+    20,
+    100
+   ],
+   "T0_C": [
+    130,
+    165
+   ],
+   "t_s": [
+    0,
+    2
+   ]
+  }
+ },
+ "fixed": {
+  "V_kV": 10.5,
+  "f_Hz": 50,
+  "sigma_law": "B: sigma = k (0.417 T + 67.81) uS/cm",
+  "k": 0.35
+ },
+ "S": {
+  "formula": "S = (a * T0_C + b) / (a * T_ref + b)",
+  "a": 0.417,
+  "b": 67.81,
+  "T_ref": 145.0
+ },
+ "geometry": {
+  "z_bottom_m": -1.6,
+  "z_tip_m": -1.3,
+  "full_wetted_m": 1.09,
+  "tip_zone_m": 0.1,
+  "A_water_m2": 2.340407987108056,
+  "A_rods_m2": 0.17082410053894503,
+  "rho_kgm3": 965.6,
+  "cp_JkgK": 4203.9,
+  "wetted_m": "round(full_wetted_m * level_pct / 100, 2)",
+  "surface_z_m": "z_tip + wetted_m"
+ },
+ "response_surfaces": {
+  "P_end_MW": 1.1319603824169475,
+  "g_MW_per_m": 8.13090699394046,
+  "gamma_per_s": 0.006693859356100629,
+  "c_max": [
+   58.880709040897976,
+   11.509446370717056,
+   -2.808156517113117,
+   -2.399430236469146
+  ],
+  "features": "F = [1, wetted_m, t_s, wetted_m * t_s]",
+  "power_MW_A": "S * (P_end + g * h) * (1 + gamma * t)",
+  "T_mean_C": "T0_C + 1e6 * S * (P_end + g * h) * (t + gamma * t^2 / 2) / (rho * cp * (A_water * (surface_z - z_bottom) - A_rods * h))",
+  "T_max_C": "T0_C + S * t_s * F @ c_max",
+  "tip_share_pct": "100 * (min(h, tip_zone) + L) / (h + L), L = P_end / g"
+ },
+ "model1": {
+  "power_MW_A": {
+   "file": "models/model1_power_MW_A.json",
+   "type": "response_surface"
+  },
+  "T_mean_C": {
+   "file": "models/model1_T_mean_C.json",
+   "type": "energy_balance"
+  },
+  "T_max_C": {
+   "file": "models/model1_T_max_C.json",
+   "type": "response_surface"
+  },
+  "tip_share_pct": {
+   "file": "models/model1_tip_share_pct.json",
+   "type": "from_power_response_surface"
+  },
+  "r_hot_m": {
+   "file": "models/model1_r_hot_m.json",
+   "type": "constant"
+  },
+  "z_hot_m": {
+   "file": "models/model1_z_hot_m.json",
+   "type": "constant"
+  }
+ },
+ "model2": {
+  "file": "models/model2.json",
+  "type": "xgboost",
+  "inputs": [
+   "level_pct",
+   "T0_C",
+   "t_s",
+   "r_norm",
+   "z_norm"
+  ],
+  "target": "rise_rate_over_S",
+  "output": "T_C = T0_C + t_s * S * y",
+  "grid": {
+   "n": 40,
+   "r_min_m": 0.25,
+   "r_span_m": 0.65,
+   "z_min_m": -1.6,
+   "z_span_m": 1.39,
+   "wet": "z <= surface_z_m",
+   "rows": "z from bottom to top",
+   "columns": "r from inner to outer",
+   "plane": "x = 0, y > 0 (between phases B and C), r = y"
+  }
+ },
+ "xgboost_settings": {
+  "model2": {
+   "n_estimators": 400,
+   "max_depth": 8,
+   "learning_rate": 0.1
+  },
+  "tree_method": "hist",
+  "random_state": 7,
+  "other_parameters": "defaults of XGBoost"
+ }
+}
