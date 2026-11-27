@@ -2,7 +2,7 @@
 
 The CFD data are on Zenodo.
 
-Download the CFD dataset from Zenodo (record "bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation", DOI below)
+Download the CFD dataset from Zenodo (record "bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation")
 and unpack it here as it is:
 
 ```
@@ -15,7 +15,5 @@ data/
 Each run has `case_<run>.csv` (run table) and `slice_raw_<run>.csv` (raw temperature on the plane x = 0).
 The scripts find the files in any subfolder, so the folder names do not matter. The README of the
 dataset describes every column.
-
-Zenodo DOI of the CFD dataset: [Information needed: Zenodo DOI]
 
 Nothing in this folder is uploaded to GitHub (see `.gitignore`).
