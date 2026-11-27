@@ -38,7 +38,7 @@ The CFD dataset and the STAR-CCM+ .sim case files are on Zenodo:
 11. [Limits and correct use](#limits-and-correct-use)
 12. [How to cite](#how-to-cite)
 13. [Licence and third-party content](#licence-and-third-party-content)
-14. [Authors and acknowledgement](#authors-and-acknowledgement)
+14. [Acknowledgement](#acknowledgement)
 
 ---
 
