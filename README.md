@@ -2,7 +2,7 @@
 
 [![Code licence: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-2E6E65.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2B3752.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588664.svg)](https://doi.org/10.5281/zenodo.24588664)
 
 Fast machine learning (ML) models of an immersed high-voltage electrode boiler, trained on electro-thermal
 CFD simulations. For a given water level, start water temperature and time, the models return in milliseconds:
@@ -19,7 +19,7 @@ This repository holds the code of the ML-CFD component of the bi0SpaCE project (
 delivered with deliverable **D4.1 ML models technology for bio-based process flows** (Aarhus University, M24).
 The trained model package (hveb_v1.0.0) is in this repository, in `model_package/hveb_v1.0.0/`.
 The CFD dataset and the STAR-CCM+ .sim case files are on Zenodo:
-**[doi.org/10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX)**.
+**[doi.org/10.5281/zenodo.24588664](https://doi.org/10.5281/zenodo.24588664)**.
 
 ---
 
@@ -279,7 +279,7 @@ Please cite the dataset and the deliverable:
 
 > Yadav, P. K., Zehtabiyan-Rezaie, N. (2026). *Electro-thermal CFD dataset and fast ML
 > models of an immersed high-voltage electrode boiler (bi0SpaCE D4.1)* (Version 1.0) [Data set]. Zenodo.
-> https://doi.org/10.5281/zenodo.XXXXXXX
+> https://doi.org/10.5281/zenodo.24588664
 
 > bi0SpaCE (2026). *D4.1 ML models technology for bio-based process flows.* Horizon Europe project 101182453.
 
