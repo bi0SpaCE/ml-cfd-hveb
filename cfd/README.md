@@ -7,8 +7,7 @@ plane x = 0. These exports form the CFD dataset on Zenodo, which is the input of
 
 Software: Simcenter STAR-CCM+ 2310 (18.06.006-R8). A licence is needed.
 
-- CFD .sim case files: on Zenodo (bi0SpaCE – HVEB CFD .sim case files – v1.0 – simulation,
-  [Information needed: DOI]). It holds case G01 of the dataset and a second case file of the same model.
+- CFD .sim case files: on Zenodo (bi0SpaCE – HVEB CFD .sim case files – v1.0 – simulation,). It holds case G01 of the dataset and a second case file of the same model.
   All inputs of the simulation (geometry, mesh, physics models, material properties, boundary conditions
   and solver settings) are stored in the `.sim` files.
 - CFD model: AU; available on request. For the full CFD model, further runs or changes (other geometries,
