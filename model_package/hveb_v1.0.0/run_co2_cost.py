@@ -148,11 +148,26 @@ def record_run(level_pct, T0_C, start_dk, grid, T_trip_C=T_TRIP_C):
     run = run_to_trip(level_pct, T0_C, T_trip_C)
     start = to_utc(start_dk)
     end = start + pd.Timedelta(seconds=run["duration_s"])
+    
+    # the run must lie inside the grid data
+    first = grid.index[0]
+    last = grid.index[-1] + pd.Timedelta(minutes=STEP_MIN)
+    if start < first or end > last:
+        raise ValueError(
+            f"the run {start.tz_convert(TIME_ZONE):%Y-%m-%d %H:%M} to {end.tz_convert(TIME_ZONE):%Y-%m-%d %H:%M} "
+            f"(Danish time) is outside the grid data, which covers "
+            f"{first.tz_convert(TIME_ZONE):%Y-%m-%d %H:%M} to {last.tz_convert(TIME_ZONE):%Y-%m-%d %H:%M}")
+            
     # the energy used in each time step of the grid table
     edges = [start] + list(grid.index[(grid.index > start) & (grid.index < end)]) + [end]
     energy_MJ = run_state(level_pct, T0_C, [(edge - start).total_seconds() for edge in edges])[2]
     energy_MWh = np.diff(energy_MJ) / 3600
     rows = grid.reindex([edge.floor(f"{STEP_MIN}min") for edge in edges[:-1]])
+    
+    # no missing price or CO2 values for this run
+    if rows[["spot_EUR_MWh", "co2_g_kWh", "cost_EUR_MWh"]].isna().any().any():
+        raise ValueError("no grid data for part of this run (missing price or CO2 values)")
+        
     return {
         "start_dk": start.tz_convert(TIME_ZONE).tz_localize(None),
         "end_dk": end.tz_convert(TIME_ZONE).tz_localize(None),
