@@ -10,8 +10,7 @@ used and tested for this model package (D4.1, Table 26); use them to reproduce t
 |---|---|
 | Simcenter STAR-CCM+ | 2310 (18.06.006-R8) |
 
-A licence of STAR-CCM+ is needed to open the .sim case files on Zenodo. The full CFD model: contact
-Aarhus University (available on request).
+A licence of STAR-CCM+ is needed to open the .sim case files on Zenodo; they hold the full CFD model.
 
 ## 2. Training and the model package (recommended)
 
@@ -43,8 +42,8 @@ tabulate==0.10.0
 
 ## 3. Service wrapper (not part of this repository)
 
-The model package is served to the bi0SpaCE digital twin by the bi0SpaCE Python Service Wrapper, which will
-be installed on the DTU server. Its source is kept at Aarhus University. Recommended versions, as in the
+The model package is served to the bi0SpaCE digital twin by the bi0SpaCE Python Service Wrapper, which is
+delivered as a Docker image. Recommended versions, as in the
 wrapper's `requirements.txt` and the tested service (November 2026):
 
 | Software | Version | Use |
