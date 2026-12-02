@@ -31,12 +31,11 @@ pip install -r ../../requirements_training.txt      # versions: ../SOFTWARE_VERS
 python predict_example.py
 ```
 
-The service wrapper uses the same model files in `ml_model/hveb/`. It is not shared on GitHub; it will be
-installed on the DTU server.
+The service wrapper uses the same model files in `ml_model/hveb/`. It is not shared on GitHub.
 
 ## Service code (`hveb_service_code/`)
 
-Next to the package, `hveb_service_code/` holds the AU code that runs these models in the bi0SpaCE
+Next to the package, `hveb_service_code/` holds the code that runs these models in the bi0SpaCE
 service wrapper: `hveb_predict.py`, `plot_slice.py`, `co2_cost.py`, `operation_logic.py` and the AAS/FA³ST
 configuration of the operations `predict_hveb` and `run_co2_cost`. It is not part of the model package. See its README.
 
