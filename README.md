@@ -16,7 +16,7 @@ CFD simulations. For a given water level, start water temperature and time, the 
 The same answers from the CFD model take about 2 h 15 min on 64 CPU cores.
 
 This repository holds the code of the ML-CFD component of the bi0SpaCE project (Horizon Europe, Task 4.1),
-delivered with deliverable **D4.1 ML models technology for bio-based process flows** (Aarhus University, M24).
+delivered with deliverable **D4.1 ML models technology for bio-based process flows** (M24).
 The trained model package (hveb_v1.0.0) is in this repository, in `model_package/hveb_v1.0.0/`.
 The CFD dataset and the STAR-CCM+ .sim case files are on Zenodo:
 **[doi.org/10.5281/zenodo.24588664](https://doi.org/10.5281/zenodo.24588664)**.
@@ -64,7 +64,7 @@ will draw. The models give these quantities fast enough to compare settings befo
 ├── pipeline.txt                the pipeline as a diagram
 ├── .gitignore
 ├── data/                       empty in GitHub; unpack the CFD dataset from Zenodo here
-├── cfd/                        the CFD step; .sim case files on Zenodo; CFD model on request from AU
+├── cfd/                        the CFD step; .sim case files on Zenodo
 ├── gridding_splitting_training_evaluation/
 │   ├── train_models.py         gridding, split, training and evaluation; writes a model package
 │   ├── answer_numbers.py       extra evaluation
@@ -81,7 +81,7 @@ will draw. The models give these quantities fast enough to compare settings befo
     │   ├── grid_data_example/  DK1 grid data, 11–17 November 2026 (Energi Data Service)
     │   ├── test_runs.csv       54 reference runs of the example with the expected values
     │   └── train_models.py     training script as used for this package
-    └── hveb_service_code/      AU operation logic for the bi0SpaCE Python Service Wrapper
+    └── hveb_service_code/      HVEB operation logic for the bi0SpaCE Python Service Wrapper
         ├── hveb_predict.py     input check, Model 1 and Model 2 prediction
         ├── plot_slice.py       PNG image of the slice as base64 text (nothing written to disk)
         ├── co2_cost.py         operation run_co2_cost
@@ -90,7 +90,7 @@ will draw. The models give these quantities fast enough to compare settings befo
 ```
 
 The bi0SpaCE Python Service Wrapper and its Docker image `ml-cfd-hveb` (tags 1.0.0, 1.0, latest; file `ml-cfd-hveb-1.0.0.tar`) are not part
-of this repository; they are kept at AU and will be installed on the DTU server.
+of this repository.
 The CFD data are not in this repository; they are on Zenodo (see [Retraining](#retraining-with-the-cfd-data)).
 
 ## Quick start: the models alone
@@ -105,7 +105,10 @@ source hveb-env/bin/activate
 python -m venv hveb-env
 hveb-env\Scripts\Activate.ps1
 
-# both
+# macOS only: XGBoost needs OpenMP
+brew install libomp
+
+# all systems
 pip install -r requirements_training.txt   # numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, xgboost 3.4.1, scipy 1.18.1, matplotlib 3.11.2, tabulate 0.10.0
 cd model_package/hveb_v1.0.0
 python predict_example.py
@@ -158,8 +161,8 @@ The example grid data cover DK1 from 11 to 17 November 2026; a start time outsid
 
 ## Running the ML-CFD service
 
-The service is the bi0SpaCE Python Service Wrapper with the AU operation logic and the model package. It is
-delivered as a Docker image (`ml-cfd-hveb:1.0.0`) by AU, not through this repository, and runs on a Linux server, or
+The service is the bi0SpaCE Python Service Wrapper with the HVEB operation logic and the model package. It is
+delivered as a Docker image (`ml-cfd-hveb:1.0.0`), not through this repository, and runs on a Linux server, or
 on Windows with WSL, with Docker Engine. `DEPLOY.txt` and `README.md` of the Docker package describe each step.
 
 1. Fill in the placeholders in `config/service-wrapper.json` of the Docker package (users, passwords, token secret).
@@ -296,8 +299,8 @@ The geometry and the conductivity law come from:
 - **Geometry and conductivity law:** Wang et al. (2025), published under CC BY 4.0.
 - **Grid data in `grid_data_example/`:** Energi Data Service datasets DayAheadPrices, CO2Emis, CO2EmisProg and
   DatahubPricelist, CC BY 4.0. Source: Energinet (www.energidataservice.dk).
-- **bi0SpaCE Python Service Wrapper:** developed by Fraunhofer (FhG) in bi0SpaCE and distributed under its own licence.
-  This repository holds only the AU operation logic that runs inside it (`model_package/hveb_service_code/`).
+- **bi0SpaCE Python Service Wrapper:** distributed under its own licence.
+  This repository holds only the HVEB operation logic that runs inside it (`model_package/hveb_service_code/`).
 - **FA³ST Service:** [FraunhoferIOSB/FAAAST-Service](https://github.com/FraunhoferIOSB/FAAAST-Service).
 
 ## Acknowledgement
