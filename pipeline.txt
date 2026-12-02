@@ -2,7 +2,7 @@ ZENODO (data)                          GITHUB (this repository)                 
 -------------                          ------------------------                        ---
 
 STAR-CCM+ .sim case files ---------->  cfd/  run the CFD cases and export them
-(CFD model: AU; available on request)          (needs a STAR-CCM+ licence)
+(full CFD model in the .sim files)              (needs a STAR-CCM+ licence)
                                                    |
 CFD dataset (CSV)  <------------------------------ run tables + raw slices on the plane x = 0
        |
@@ -19,6 +19,6 @@ CFD dataset (CSV)  <------------------------------ run tables + raw slices on th
                                                    + run_co2_cost.py: energy, CO2 and cost of a heating run
                                                      (grid data of Energi Data Service, DK1)
                                                    |
-                                                   +------>  service wrapper (source at AU, not on GitHub)
-                                                             -> Docker image, to be installed on the DTU server
+                                                   +------>  service wrapper (not on GitHub)
+                                                             -> Docker image
                                                              -> FA3ST -> digital twin
