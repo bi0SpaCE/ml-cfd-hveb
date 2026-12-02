@@ -29,7 +29,7 @@ The CFD dataset and the STAR-CCM+ .sim case files are on Zenodo:
 2. [Repository layout](#repository-layout)
 3. [Quick start: the models alone](#quick-start-the-models-alone)
 4. [Using the models in Python](#using-the-models-in-python)
-5. [Heating run, CO₂ and cost](#heating-run-co2-and-cost)
+5. [Heating run, CO2 and cost](#heating-run-co2-and-cost)
 6. [Running the ML-CFD service](#running-the-ml-cfd-service)
 7. [Inputs, outputs and valid range](#inputs-outputs-and-valid-range)
 8. [How the models work](#how-the-models-work)
@@ -144,7 +144,7 @@ input raises `ValueError` with a message that names the input and its valid rang
 The XGBoost file holds no feature names: code that calls Model 2 directly must keep the input order
 `[level_pct, T0_C, t_s, r_norm, z_norm]`.
 
-## Heating run, CO₂ and cost
+## Heating run, CO2 and cost
 
 `run_co2_cost.py` follows one heating run from its start until the mean water temperature reaches the boiler's trip
 temperature. It uses the power and mean temperature of Model 1 and the grid data at the time of the run.
@@ -280,8 +280,8 @@ The project KPI limits are 10% inside the operating envelope and 15% outside it.
 
 Please cite the dataset and the deliverable:
 
-> Yadav, P. K., Zehtabiyan-Rezaie, N. (2026). *Electro-thermal CFD dataset and fast ML
-> models of an immersed high-voltage electrode boiler (bi0SpaCE D4.1)* (Version 1.0) [Data set]. Zenodo.
+> bi0SpaCE (2026). *Electro-thermal simulations of a high-voltage electrode boiler at varying water levels and
+> start temperatures: dataset and STAR-CCM+ case files (bi0SpaCE D4.1)* (Version 1.0) [Data set]. Zenodo.
 > https://doi.org/10.5281/zenodo.24588664
 
 > bi0SpaCE (2026). *D4.1 ML models technology for bio-based process flows.* Horizon Europe project 101182453.
