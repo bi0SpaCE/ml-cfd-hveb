@@ -10,7 +10,7 @@ Software: Simcenter STAR-CCM+ 2310 (18.06.006-R8). A licence is needed.
 - CFD .sim case files: on Zenodo (bi0SpaCE – HVEB CFD .sim case files – v1.0 – simulation,). It holds case G01 of the dataset and a second case file of the same model.
   All inputs of the simulation (geometry, mesh, physics models, material properties, boundary conditions
   and solver settings) are stored in the `.sim` files.
-- CFD model: the two .sim files on Zenodo hold the full model. For further runs or changes (other geometries, / voltages, conductivity laws or longer times), contact the authors (see the main README).
+- CFD model: the two .sim files on Zenodo hold the full model. Further runs or changes (other geometries, voltages, conductivity laws or longer times) can be made from these files.
 - Full description: deliverable D4.1, Section 4 and Appendix A.
 
 ## CFD settings (all dataset runs)
