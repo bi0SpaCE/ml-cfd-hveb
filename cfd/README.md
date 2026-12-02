@@ -7,11 +7,12 @@ plane x = 0. These exports form the CFD dataset on Zenodo, which is the input of
 
 Software: Simcenter STAR-CCM+ 2310 (18.06.006-R8). A licence is needed.
 
-- CFD .sim case files: on Zenodo (bi0SpaCE – HVEB CFD .sim case files – v1.0 – simulation,). It holds case G01 of the dataset and a second case file of the same model.
+- CFD .sim case files: on Zenodo (bi0SpaCE – HVEB CFD .sim case files – v1.0 – simulation,
+  [Information needed: DOI]). It holds case G01 of the dataset and a second case file of the same model.
   All inputs of the simulation (geometry, mesh, physics models, material properties, boundary conditions
   and solver settings) are stored in the `.sim` files.
-- CFD model: AU; available on request. For the full CFD model, further runs or changes (other geometries,
-  voltages, conductivity laws or longer times), contact Aarhus University.
+- CFD model: the two `.sim` files on Zenodo hold the full model. For further runs or changes (other geometries,
+  voltages, conductivity laws or longer times), contact the authors (see the main README).
 - Full description: deliverable D4.1, Section 4 and Appendix A.
 
 ## CFD settings (all dataset runs)
@@ -27,7 +28,7 @@ Software: Simcenter STAR-CCM+ 2310 (18.06.006-R8). A licence is needed.
 | Electrical conductivity | sigma = k (0.417 T + 67.81) uS/cm (T in degC), law of Wang et al. (2025) for water dosed with Na3PO4. k = 0.35 makes the boiler draw the rated 10 MW of the GreenLab unit at full level, 10.5 kV and 145 degC (a trial run with k = 1 gave 28.56 MW). Check runs: C1 200 uS/cm, C2 44.9 uS/cm, both constant |
 | Water properties | Constant: density 965.6 kg/m3, specific heat 4203.9 J/(kg K) |
 | Mesh | Trimmed cells refined at the electrode surfaces; 1.97 million cells at full level |
-| Run time | About 2 h 15 min per run on 64 CPU cores (AU computing cluster) |
+| Run time | About 2 h 15 min per run on 64 CPU cores (computing cluster) |
 
 ## Coordinates
 
