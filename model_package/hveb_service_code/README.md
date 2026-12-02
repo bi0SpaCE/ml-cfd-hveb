@@ -1,11 +1,10 @@
 # hveb_service_code: the HVEB code of the ML-CFD service
 
 The code that runs the HVEB model package inside the bi0SpaCE Python Service Wrapper and connects it to
-the digital twin. Written at Aarhus University for Task T4.1.
+the digital twin. Written for Task T4.1.
 
 The service wrapper itself (web API, login, Docker set-up) is the bi0SpaCE template and is not part of
-this repository. The complete wrapper will be installed on the DTU server as a Docker image (ml-cfd-hveb:1.0.0);
-its full source is kept at Aarhus University.
+this repository. The complete wrapper is delivered as a Docker image (ml-cfd-hveb:1.0.0).
 
 | File | Place in the wrapper | What it does |
 |---|---|---|
