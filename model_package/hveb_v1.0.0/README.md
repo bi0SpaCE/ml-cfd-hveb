@@ -11,10 +11,8 @@ heating run, with grid data of Energi Data Service (see below). The models thems
 - Funding: Funded by the European Union under Grant Agreement No. 101182453 (bi0SpaCE).
 - Licence: CC BY 4.0
 - Made by: Aarhus University, Department of Mechanical and Production Engineering
-- Authors: [Information needed: names and ORCID iDs]
-- Contact: Aarhus University, [Information needed: e-mail]
 - How to cite: bi0SpaCE deliverable D4.1 and this repository, release v1.0.0, https://github.com/bi0SpaCE/ml-cfd-hveb
-- Training data: bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation, Zenodo [Information needed: DOI]
+- Training data: bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation, Zenodo, https://doi.org/10.5281/zenodo.24588664
 
 ## The two models
 
@@ -188,16 +186,10 @@ C2 is not used. See the README of the CFD dataset for details.
 
 ## Related data and documents
 
-- Training data: bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation, Zenodo [DOI]
-- STAR-CCM+ .sim case files: Zenodo [DOI]
-- CFD model: AU; available on request (the software needs a commercial licence)
+- Training data: bi0SpaCE – HVEB CFD Dataset – v1.0 – simulation, Zenodo, https://doi.org/10.5281/zenodo.24588664
+- STAR-CCM+ .sim case files: Zenodo, same record
+- CFD model: the .sim case files on Zenodo (opening them needs a commercial licence)
 - Code: this repository (`gridding_splitting_training_evaluation/`, `model_package/hveb_service_code/`).
-  The service wrapper that serves these models to the bi0SpaCE digital twin is not shared on GitHub;
-  it will be installed on the DTU server.
+  The service wrapper that serves these models to the bi0SpaCE digital twin is not shared on GitHub.
 - Report: bi0SpaCE deliverable D4.1, "ML models technology for bio-based process flows"
 - Reference: Wang, M.; Wang, J.; Zhang, Y.; Li, L.; Zhou, W.; Lei, Z. The Influence of Electrode Shape on the Electric and Temperature Fields in an Immersed High-Voltage Electrode Boiler. Energies 2025, 18, 825. https://doi.org/10.3390/en18040825
-
-## Open items before upload (remove this section when filled)
-
-- [ ] Authors with ORCID iDs, contact e-mail, Zenodo DOIs (CFD dataset, .sim case files), repository URL
-- [ ] Check that the terms of Energi Data Service (Energinet) allow sharing the files in `grid_data_example/`, and cite them
