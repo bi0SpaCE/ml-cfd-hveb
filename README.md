@@ -25,22 +25,39 @@ The CFD dataset and the STAR-CCM+ .sim case files are on Zenodo:
 
 ## Contents
 
-1. [What the models are for](#what-the-models-are-for)
-2. [Repository layout](#repository-layout)
-3. [Quick start: the models alone](#quick-start-the-models-alone)
-4. [Using the models in Python](#using-the-models-in-python)
-5. [Heating run, CO2 and cost](#heating-run-co2-and-cost)
-6. [Running the ML-CFD service](#running-the-ml-cfd-service)
-7. [Inputs, outputs and valid range](#inputs-outputs-and-valid-range)
-8. [How the models work](#how-the-models-work)
-9. [Accuracy](#accuracy)
-10. [Retraining with the CFD data](#retraining-with-the-cfd-data)
-11. [Limits and correct use](#limits-and-correct-use)
-12. [How to cite](#how-to-cite)
-13. [Licence and third-party content](#licence-and-third-party-content)
-14. [Acknowledgement](#acknowledgement)
+1. [Requirements](#requirements)
+2. [What the models are for](#what-the-models-are-for)
+3. [Repository layout](#repository-layout)
+4. [Quick start: the models alone](#quick-start-the-models-alone)
+5. [Using the models in Python](#using-the-models-in-python)
+6. [Heating run, CO2 and cost](#heating-run-co2-and-cost)
+7. [Running the ML-CFD service](#running-the-ml-cfd-service)
+8. [Inputs, outputs and valid range](#inputs-outputs-and-valid-range)
+9. [How the models work](#how-the-models-work)
+10. [Accuracy](#accuracy)
+11. [Retraining with the CFD data](#retraining-with-the-cfd-data)
+12. [Limits and correct use](#limits-and-correct-use)
+13. [How to cite](#how-to-cite)
+14. [Licence and third-party content](#licence-and-third-party-content)
+15. [Acknowledgement](#acknowledgement)
 
 ---
+
+## Requirements
+
+Install these before you use the code. The versions are the ones that were tested.
+
+| Software | Version | Needed for |
+|---|---|---|
+| Python | 3.13 (3.13.18 used); 3.14 also works. Python 3.15 is not supported yet. | Everything |
+| pip and venv | Come with Python | Installing the packages in `requirements_training.txt` |
+| OpenMP library (`brew install libomp`) | Any | macOS only, for XGBoost |
+| Git | Any | Optional, to clone the repository |
+| Docker Engine | Any recent | Only to run the ML-CFD service (Linux, or Windows with WSL) |
+| Simcenter STAR-CCM+ (licence) | 2310 | Only to open or rerun the CFD case files on Zenodo |
+
+A CPU is enough; no GPU is needed. The Python packages and their versions are listed in
+[SOFTWARE_VERSIONS.md](SOFTWARE_VERSIONS.md) and installed with `pip install -r requirements_training.txt`.
 
 ## What the models are for
 
